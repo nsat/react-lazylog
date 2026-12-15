@@ -1,6 +1,6 @@
 {
     "name": "@nsat/react-lazylog",
-    "version": "5.0.0",
+    "version": "5.0.1",
     "description": "React Lazy Logviewer (Spire)",
     "license": "MPL-2.0",
     "repository": "nsat/react-lazylog",
