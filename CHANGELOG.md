@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `height` style (React: "`NaN` is an invalid value for the `height` css style property"). The line `count` now
   starts at `0`.
 
+### Changed
+
+- Upgraded dev dependencies: `typescript` 6, `vitest` 5, `jsdom` 31, and `@testing-library/jest-dom` 8.
+
 ## [5.0.0]
 
 This is a major modernization release. The package is now published under the
