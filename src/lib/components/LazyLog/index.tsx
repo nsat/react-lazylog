@@ -313,6 +313,9 @@ class LazyLog extends Component<any, any> {
 
     state: any = {
         resultLines: [],
+        // Without a count, the first render (before the text is parsed in componentDidMount) has NaN rows
+        // (undefined + extraLines), which ends up as a NaN `height` style on the list
+        count: 0,
     };
 
     emitter: any = undefined;
