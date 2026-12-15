@@ -8,6 +8,20 @@ import LazyLog from "../components/LazyLog";
 const dims = { height: 300, width: 600 };
 
 describe("LazyLog", () => {
+    it("does not render NaN styles before the text is loaded", async () => {
+        const consoleError = vi.spyOn(console, "error").mockImplementation(() => undefined);
+
+        render(<LazyLog text={"alpha\nbravo\n"} extraLines={1} {...dims} />);
+
+        await waitFor(() => {
+            expect(screen.getByText("alpha")).toBeInTheDocument();
+        });
+        const nanWarnings = consoleError.mock.calls.filter((args) => String(args[0]).includes("NaN"));
+        consoleError.mockRestore();
+
+        expect(nanWarnings).toEqual([]);
+    });
+
     it("renders text content into virtualized rows", async () => {
         render(<LazyLog text={"alpha\nbravo\ncharlie\n"} {...dims} />);
 

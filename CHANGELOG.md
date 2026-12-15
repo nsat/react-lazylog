@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.0.1]
+
+### Fixed
+
+- The first render of `LazyLog` (before the text is parsed) no longer has `NaN` rows, which gave the list a `NaN`
+  `height` style (React: "`NaN` is an invalid value for the `height` css style property"). The line `count` now
+  starts at `0`.
+
 ## [5.0.0]
 
 This is a major modernization release. The package is now published under the
